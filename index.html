@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thẻ Garena giá tốt | Bản demo học tập – VNPT Media (giả lập)</title>
+<meta name="description" content="Landing page demo: mua thẻ Garena điện tử, nhận mã tức thì, chơi mini game lật thẻ. Bài nghiệm thu cuối khóa, không phải trang bán hàng chính thức.">
+<style>
+:root{--b1:#003d82;--b2:#0072bc;--b3:#e8f2fb;--ink:#14213d;--mut:#5a6b80;--acc:#f59e0b;--ok:#1b8a4b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,"Segoe UI",system-ui,sans-serif;color:var(--ink);line-height:1.55;background:#fff}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.demo{background:#fff4d6;color:#6b4a00;text-align:center;font-size:13px;padding:7px 12px}
+header.nav{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #dde5ee}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--b1)}
+.brand i{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--b1),var(--b2));display:grid;place-items:center;color:#fff;font-style:normal;font-size:15px}
+.brand small{display:block;font-weight:500;color:var(--mut);font-size:11px;line-height:1}
+.nav nav{display:flex;gap:22px;font-size:14px;font-weight:600;color:var(--mut)}
+.nav nav a:hover{color:var(--b2)}
+.btn{display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:700;border-radius:10px;padding:12px 22px;background:var(--b2);color:#fff;transition:.15s}
+.btn:hover{background:var(--b1);transform:translateY(-1px)}
+.btn.alt{background:#fff;color:var(--b1)}
+.btn.acc{background:var(--acc);color:#3a2600}
+.hero{background:linear-gradient(120deg,var(--b1),var(--b2));color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding-top:56px;padding-bottom:56px}
+.tag{display:inline-block;background:rgba(255,255,255,.16);padding:4px 12px;border-radius:20px;font-size:13px;font-weight:600}
+.hero h1{font-size:40px;line-height:1.15;margin:14px 0}
+.hero p{opacity:.9;max-width:480px}
+.hero .cta{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
+.hero svg{width:100%;height:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.25))}
+.stats{background:var(--b3)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding-top:22px;padding-bottom:22px;text-align:center}
+.stats b{display:block;font-size:24px;color:var(--b1)}
+.stats span{font-size:13px;color:var(--mut)}
+section{padding:60px 0}
+h2{font-size:28px;color:var(--b1);margin-bottom:8px}
+.lead{color:var(--mut);margin-bottom:28px;max-width:620px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{border:1px solid #dde5ee;border-radius:14px;padding:22px;background:#fff}
+.card svg{width:54px;height:54px;margin-bottom:10px}
+.card h3{font-size:17px;margin-bottom:4px}
+.card p{color:var(--mut);font-size:14px}
+.buy{background:#f6f9fc}
+.buybox{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:start}
+.panel{background:#fff;border:1px solid #dde5ee;border-radius:14px;padding:22px}
+.panel h3{font-size:15px;margin-bottom:12px;color:var(--b1)}
+.den{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+.den button{border:2px solid #dde5ee;background:#fff;border-radius:10px;padding:10px;cursor:pointer;font:inherit;text-align:center}
+.den button b{display:block;font-size:16px}
+.den button span{font-size:12px;color:var(--ok);font-weight:700}
+.den button.on{border-color:var(--b2);background:var(--b3)}
+input[type=email]{width:100%;padding:12px;border:1px solid #c7d3e0;border-radius:10px;font:inherit}
+.row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed #dde5ee;font-size:14px}
+.row.t{font-size:18px;font-weight:800;color:var(--b1);border:0;padding-top:12px}
+.note{font-size:12px;color:var(--mut);margin-top:10px}
+.game{background:linear-gradient(160deg,#00296b,#0072bc);color:#fff}
+.game h2{color:#fff}.game .lead{color:#cfe3f7}
+.gamebar{display:flex;gap:18px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
+.gamebar div{background:rgba(255,255,255,.14);padding:6px 14px;border-radius:20px;font-weight:700}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:520px}
+.tile{aspect-ratio:1;perspective:600px;cursor:pointer;border:0;background:none}
+.tile .in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.tile.flip .in{transform:rotateY(180deg)}
+.tile .f,.tile .b{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;display:grid;place-items:center;font-size:34px}
+.tile .f{background:linear-gradient(135deg,#1f8ff0,#0a4fa8);border:2px solid rgba(255,255,255,.35);color:#fff;font-weight:800}
+.tile .b{background:#fff;transform:rotateY(180deg)}
+.tile.done .b{background:#d8f5e3}
+.reward{display:none;margin-top:18px;background:#fff;color:var(--ink);padding:16px 20px;border-radius:12px;max-width:520px}
+.reward.show{display:block}
+.reward b{color:var(--b1)}
+.faq details{border:1px solid #dde5ee;border-radius:12px;padding:14px 18px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:700}
+.faq p{color:var(--mut);margin-top:8px;font-size:14px}
+footer{background:#0b1f3f;color:#b8c7dc;padding:34px 0;font-size:13px}
+footer b{color:#fff}
+.modal{position:fixed;inset:0;background:rgba(0,20,50,.6);display:none;place-items:center;z-index:50;padding:20px}
+.modal.show{display:grid}
+.modal div{background:#fff;border-radius:16px;padding:28px;max-width:420px;text-align:center}
+.modal h3{color:var(--b1);margin-bottom:8px}
+@media(max-width:800px){
+ .hero .wrap,.buybox{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}.stats .wrap{grid-template-columns:repeat(2,1fr)}
+ .nav nav{display:none}.hero h1{font-size:30px}.den{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="demo">Bản demo học tập cho bài nghiệm thu cuối khóa. Không phải trang bán hàng chính thức, không thu tiền và không phát hành mã thẻ thật.</div>
+<header class="nav"><div class="wrap">
+ <a class="brand" href="#top"><i>V</i><span>VNPT Media<small>Thẻ game · bản demo giả lập</small></span></a>
+ <nav><a href="#loi-ich">Lợi ích</a><a href="#mua-the">Mua thẻ</a><a href="#mini-game">Mini game</a><a href="#hoi-dap">Hỏi đáp</a></nav>
+ <a class="btn" href="#mua-the">Mua thẻ ngay</a>
+</div></header>
+
+<section class="hero" id="top" style="padding:0"><div class="wrap">
+ <div>
+  <span class="tag">Thẻ Garena điện tử · nhận mã trong vài giây</span>
+  <h1>Nạp game nhanh, an tâm, giá tốt mỗi ngày</h1>
+  <p>Chọn mệnh giá, nhập email, nhận mã thẻ Garena ngay sau khi thanh toán. Hỗ trợ khách hàng mỗi ngày, hoàn tiền khi lỗi hệ thống.</p>
+  <div class="cta"><a class="btn acc" href="#mua-the">Mua thẻ Garena</a><a class="btn alt" href="#mini-game">Chơi mini game</a></div>
+ </div>
+ <svg viewBox="0 0 420 320" role="img" aria-label="Minh họa thẻ game và tay cầm">
+  <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd166"/><stop offset="1" stop-color="#f59e0b"/></linearGradient>
+  <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfe3f7"/></linearGradient></defs>
+  <circle cx="210" cy="160" r="140" fill="rgba(255,255,255,.1)"/>
+  <g transform="rotate(-10 210 150)"><rect x="90" y="70" width="230" height="140" rx="18" fill="url(#g2)"/>
+   <rect x="90" y="100" width="230" height="30" fill="#0072bc" opacity=".25"/>
+   <text x="112" y="98" font-family="Inter,sans-serif" font-weight="800" font-size="20" fill="#003d82">THẺ GAME</text>
+   <text x="112" y="180" font-family="Inter,sans-serif" font-weight="800" font-size="34" fill="#003d82">100.000đ</text>
+   <circle cx="292" cy="96" r="14" fill="url(#g1)"/></g>
+  <g transform="translate(150 190)"><rect width="190" height="90" rx="38" fill="#0a2f66"/>
+   <rect x="28" y="40" width="40" height="12" rx="3" fill="#7fb8ee"/><rect x="42" y="26" width="12" height="40" rx="3" fill="#7fb8ee"/>
+   <circle cx="132" cy="36" r="9" fill="#ffd166"/><circle cx="152" cy="54" r="9" fill="#ff7a7a"/><circle cx="112" cy="54" r="9" fill="#6ee7a8"/></g>
+  <g fill="#ffd166"><path d="M60 60l6 14 14 6-14 6-6 14-6-14-14-6 14-6z"/><path d="M360 220l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/></g>
+ </svg>
+</div></section>
+
+<div class="stats"><div class="wrap">
+ <div><b>24/7</b><span>Mua và nhận mã tự động</span></div>
+ <div><b>7 mệnh giá</b><span>Từ 20.000đ đến 500.000đ</span></div>
+ <div><b>3%</b><span>Ưu đãi minh họa</span></div>
+ <div><b>08:00–17:00</b><span>Hỗ trợ mỗi ngày</span></div>
+</div></div>
+
+<section id="loi-ich"><div class="wrap">
+ <h2>Vì sao chọn mua thẻ tại đây</h2>
+ <p class="lead">Quy trình ngắn gọn, thông tin minh bạch, có kênh hỗ trợ khi cần.</p>
+ <div class="grid3">
+  <div class="card"><svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="26" fill="#e8f2fb"/><path d="M29 10 17 30h9l-2 14 13-20h-9z" fill="#0072bc"/></svg><h3>Nhận mã tức thì</h3><p>Mã thẻ hiển thị ngay sau khi thanh toán thành công, không cần chờ đợi.</p></div>
+  <div class="card"><svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="26" fill="#e8f2fb"/><path d="M27 11 14 16v10c0 9 6 15 13 17 7-2 13-8 13-17V16z" fill="#0072bc"/><path d="m21 27 5 5 8-10" stroke="#fff" stroke-width="3" fill="none"/></svg><h3>Thanh toán an toàn</h3><p>Thông tin thanh toán được xử lý qua cổng của đối tác, không lưu số thẻ ngân hàng.</p></div>
+  <div class="card"><svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="26" fill="#e8f2fb"/><path d="M15 24a12 12 0 0 1 24 0v6h3v8h-6V24a9 9 0 0 0-18 0v14h-6v-8h3z" fill="#0072bc"/></svg><h3>Hỗ trợ và hoàn tiền</h3><p>Trả bù mã hoặc hoàn tiền khi lỗi hệ thống, theo chính sách công bố.</p></div>
+ </div>
+</div></section>
+
+<section class="buy" id="mua-the"><div class="wrap">
+ <h2>Mua thẻ Garena</h2>
+ <p class="lead">Chọn mệnh giá, nhập email nhận mã. Phần này chỉ mô phỏng luồng mua, không phát sinh giao dịch.</p>
+ <div class="buybox">
+  <div class="panel">
+   <h3>1. Chọn mệnh giá</h3>
+   <div class="den" id="den"></div>
+   <h3>2. Email nhận mã</h3>
+   <input type="email" id="email" placeholder="ten@email.com" autocomplete="email">
+   <p class="note">Mã thẻ sẽ gửi về email này trong phiên bản thật.</p>
+  </div>
+  <div class="panel">
+   <h3>Chi tiết đơn hàng</h3>
+   <div class="row"><span>Loại thẻ</span><b>Garena</b></div>
+   <div class="row"><span>Mệnh giá</span><b id="rDen">50.000đ</b></div>
+   <div class="row"><span>Số lượng</span><b>1</b></div>
+   <div class="row"><span>Ưu đãi 3% (minh họa)</span><b id="rOff" style="color:var(--ok)">-1.500đ</b></div>
+   <div class="row t"><span>Thành tiền</span><span id="rTot">48.500đ</span></div>
+   <button class="btn" style="width:100%;margin-top:12px" id="pay">Đặt mua (demo)</button>
+   <p class="note">Bấm nút là đồng ý đây chỉ là bản mô phỏng học tập.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="game" id="mini-game"><div class="wrap">
+ <h2>Mini game: Lật thẻ trí nhớ</h2>
+ <p class="lead">Tìm đủ 6 cặp biểu tượng giống nhau trong thời gian ngắn nhất. Hoàn thành để nhận mã minh họa.</p>
+ <div class="gamebar"><div>Lượt: <span id="moves">0</span></div><div>Thời gian: <span id="time">0</span>s</div><div>Kỷ lục: <span id="best">--</span></div><button class="btn acc" id="again">Chơi lại</button></div>
+ <div class="board" id="board"></div>
+ <div class="reward" id="reward"><b>Chúc mừng!</b> Bạn hoàn thành sau <span id="rm"></span> lượt, <span id="rt"></span> giây. Mã minh họa: <b>DEMO-MEDIA-3</b>. Mã này không có giá trị quy đổi.</div>
+</div></section>
+
+<section id="hoi-dap" class="faq"><div class="wrap">
+ <h2>Câu hỏi thường gặp</h2><p class="lead">Nội dung mô phỏng theo chính sách của trang bán thẻ điện tử.</p>
+ <details><summary>Bao lâu tôi nhận được mã thẻ?</summary><p>Ngay sau khi hệ thống ghi nhận thanh toán thành công, thường trong vài giây.</p></details>
+ <details><summary>Thanh toán xong chưa thấy mã thì sao?</summary><p>Liên hệ hỗ trợ kèm mã giao dịch. Hệ thống kiểm tra và trả bù mã hoặc hoàn tiền trong tối đa 24 giờ.</p></details>
+ <details><summary>Tôi mua nhầm mệnh giá có đổi được không?</summary><p>Mã đã cung cấp đúng và hợp lệ không thể đổi trả. Hãy kiểm tra kỹ trước khi thanh toán.</p></details>
+ <details><summary>Người dưới 18 tuổi có mua được không?</summary><p>Chỉ khi có sự đồng ý và giám sát của cha mẹ hoặc người giám hộ.</p></details>
+</div></section>
+
+<footer><div class="wrap">
+ <p><b>VNPT Media (giả lập)</b> · Bài nghiệm thu cuối khóa · Dữ liệu và ưu đãi trên trang đều là minh họa.</p>
+ <p style="margin-top:6px">Tên Garena thuộc chủ sở hữu tương ứng. Trang này không liên kết hay đại diện cho nhà phát hành.</p>
+</div></footer>
+
+<div class="modal" id="modal"><div><h3>Đây là bản demo</h3><p id="mt" style="color:var(--mut);margin-bottom:16px"></p><button class="btn" onclick="document.getElementById('modal').classList.remove('show')">Đã hiểu</button></div></div>
+
+<script>
+const fmt=n=>n.toLocaleString('vi-VN')+'đ';
+const dens=[20000,50000,100000,200000,300000,500000];
+let cur=50000;
+const denEl=document.getElementById('den');
+function renderDen(){denEl.innerHTML='';dens.forEach(v=>{const b=document.createElement('button');if(v===cur)b.className='on';b.innerHTML='<b>'+fmt(v)+'</b><span>-3%</span>';b.onclick=()=>{cur=v;renderDen();sum()};denEl.appendChild(b)})}
+function sum(){const off=Math.round(cur*.03);document.getElementById('rDen').textContent=fmt(cur);document.getElementById('rOff').textContent='-'+fmt(off);document.getElementById('rTot').textContent=fmt(cur-off)}
+renderDen();sum();
+document.getElementById('pay').onclick=()=>{const e=document.getElementById('email').value.trim();const m=document.getElementById('mt');
+ m.textContent=/^\S+@\S+\.\S+$/.test(e)?'Không có giao dịch nào được thực hiện và không có mã thẻ nào được gửi tới '+e+'.':'Vui lòng nhập email hợp lệ. Dù vậy, trang này không thực hiện giao dịch thật.';
+ document.getElementById('modal').classList.add('show')};
+
+/* mini game */
+const icons=['🎮','⚡','🏆','🎯','💎','🚀'];let first=null,lock=false,moves=0,found=0,t0=0,timer=null;
+const board=document.getElementById('board');
+function best(){const b=localStorage.getItem('vm_best');document.getElementById('best').textContent=b?b+'s':'--'}
+try{best()}catch(e){}
+function start(){clearInterval(timer);board.innerHTML='';first=null;lock=false;moves=0;found=0;t0=0;
+ document.getElementById('moves').textContent=0;document.getElementById('time').textContent=0;document.getElementById('reward').classList.remove('show');
+ const deck=[...icons,...icons].sort(()=>Math.random()-.5);
+ deck.forEach(ic=>{const t=document.createElement('button');t.className='tile';t.dataset.k=ic;t.setAttribute('aria-label','Thẻ úp');
+  t.innerHTML='<div class="in"><div class="f">?</div><div class="b">'+ic+'</div></div>';t.onclick=()=>pick(t);board.appendChild(t)})}
+function pick(t){if(lock||t.classList.contains('flip'))return;
+ if(!t0){t0=Date.now();timer=setInterval(()=>document.getElementById('time').textContent=Math.floor((Date.now()-t0)/1000),500)}
+ t.classList.add('flip');
+ if(!first){first=t;return}
+ moves++;document.getElementById('moves').textContent=moves;
+ if(first.dataset.k===t.dataset.k){first.classList.add('done');t.classList.add('done');first=null;found++;if(found===6)win()}
+ else{lock=true;const a=first;first=null;setTimeout(()=>{a.classList.remove('flip');t.classList.remove('flip');lock=false},750)}}
+function win(){clearInterval(timer);const s=Math.max(1,Math.round((Date.now()-t0)/1000));
+ document.getElementById('time').textContent=s;document.getElementById('rm').textContent=moves;document.getElementById('rt').textContent=s;
+ document.getElementById('reward').classList.add('show');
+ try{const b=+localStorage.getItem('vm_best')||999999;if(s<b){localStorage.setItem('vm_best',s);best()}}catch(e){}}
+document.getElementById('again').onclick=start;start();
+</script>
+</body>
+</html>
